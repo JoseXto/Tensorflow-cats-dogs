@@ -1,6 +1,6 @@
 # Clasificación de imágenes (perros y gatos)
 
-Práctica guiada del de YouTube [Ringa Tech](https://youtube.com/RingaTech) para
+Práctica guiada del canal de YouTube [Ringa Tech](https://youtube.com/RingaTech) para
 la creación de un clasificador de perros y gatos usando Python y Tensorflow.
 
 Una vez que se crea y entrena el modelo de inteligencia artificial con Python y Tensorflow, el cual es exportado a los archivos "json" y "bin".
