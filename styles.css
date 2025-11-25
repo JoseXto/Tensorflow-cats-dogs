@@ -1,0 +1,23 @@
+#resultado {
+  font-weight: bold;
+  font-size: 6rem;
+  text-align: center;
+}
+
+button {
+  background-color: #b6af72;
+  color: #615f51;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  width: 170px;
+  height: 45px;
+  transition: 0.3s;
+  margin-bottom: 20px;
+}
+
+button:hover {
+  background-color: #615f51;
+  box-shadow: 0 0 0 5px #363525;
+  color: #fff;
+}
