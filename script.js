@@ -24,6 +24,7 @@ function mostrarCamara() {
     video: {
       width: tamano,
       height: tamano,
+      facingMode: facingMode,
     },
   };
 
@@ -48,30 +49,38 @@ function mostrarCamara() {
 
 function cambiarCamara() {
   if (currentStream) {
-    currentStream.getTracks().forEach((track) => {
-      track.stop();
-    });
+    currentStream.getTracks().forEach((track) => track.stop());
   }
 
-  facingMode = facingMode == "user" ? "environment" : "user";
+  facingMode = facingMode === "user" ? "environment" : "user";
 
-  var opciones = {
+  const opciones = {
     audio: false,
     video: {
-      facingMode: facingMode,
       width: tamano,
       height: tamano,
+      facingMode: { exact: facingMode },
     },
   };
 
   navigator.mediaDevices
     .getUserMedia(opciones)
-    .then(function (stream) {
+    .then((stream) => {
       currentStream = stream;
-      video.srcObject = currentStream;
+      video.srcObject = stream;
     })
-    .catch(function (err) {
-      console.log("Oops, hubo un error", err);
+    .catch((err) => {
+      console.warn("No se pudo cambiar la cámara, intentando fallback...", err);
+
+      navigator.mediaDevices
+        .getUserMedia({
+          audio: false,
+          video: { facingMode },
+        })
+        .then((stream) => {
+          currentStream = stream;
+          video.srcObject = stream;
+        });
     });
 }
 
@@ -186,3 +195,7 @@ function resample_single(canvas, width, height, resize_canvas) {
 
   ctx2.putImageData(img2, 0, 0);
 }
+
+document
+  .getElementById("cambiar-camara")
+  .addEventListener("click", cambiarCamara);
